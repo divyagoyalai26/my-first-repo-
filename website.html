@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gender Equality &amp; Pay Equity Analytics Dashboard</title>
+<meta name="claude:search" content="Project website for an AI-assisted gender equality and pay equity analytics dashboard by a student named Divya. It explains the problem, objectives, method (Excel, Power BI, Copilot), SDG 5 links, timeline and expected outcomes. Styled as a clean report-style portfolio page, like a capstone or data analytics project showcase.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#231942;--paper:#F7F7FB;--panel:#FFFFFF;--line:#DCDAE8;--muted:#625F78;
+  --accent:#D9250F;--accent-ink:#FFFFFF;--teal:#14766B;--soft:#E9E6F5;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#EEEBFA;--paper:#17122B;--panel:#201A3A;--line:#3A3360;--muted:#B0ABCB;
+    --accent:#FF6B57;--accent-ink:#17122B;--teal:#4FC9B8;--soft:#2B2450;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#EEEBFA;--paper:#17122B;--panel:#201A3A;--line:#3A3360;--muted:#B0ABCB;
+  --accent:#FF6B57;--accent-ink:#17122B;--teal:#4FC9B8;--soft:#2B2450;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.4vw,2.35rem);font-weight:800;margin-bottom:1rem}
+h3{font-size:1.2rem;font-weight:700;margin-bottom:.4rem}
+p{margin:0 0 1rem;max-width:68ch}
+section{padding:clamp(3rem,7vw,5rem) 0;border-top:1px solid var(--line)}
+.lead{font-size:1.15rem;color:var(--muted)}
+
+/* top bar */
+header.bar{padding:1.1rem 0}
+header.bar .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:space-between;align-items:center}
+.brand{font:700 1rem var(--head)}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink);text-decoration:underline}
+
+/* hero */
+.hero{padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(3rem,7vw,5rem);border-top:0}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.6rem);font-weight:800}
+.hero .sub{margin-top:1.3rem;font-size:1.15rem;color:var(--muted)}
+.by{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.6rem;font-size:.95rem}
+.by b{font-weight:600}
+.tag{display:inline-block;margin-top:1.4rem;padding:.35rem .8rem;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:.9rem}
+.pipe{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
+.pipe h2{font-size:1.1rem;margin-bottom:1.1rem}
+.row{margin-bottom:1.2rem}
+.row .lab{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:.35rem}
+.track{height:2.4rem;border-radius:6px;background:var(--soft);overflow:hidden}
+.fill{height:100%;background:var(--accent);border-radius:6px 0 0 6px;width:var(--w);transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
+.fill.teal{background:var(--teal)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pipe small{display:block;color:var(--muted);font-size:.85rem;line-height:1.5}
+
+/* content blocks */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem)}
+ul.plain{margin:0;padding-left:1.1rem}
+ul.plain li{margin-bottom:.6rem;max-width:62ch}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.4rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:1.5rem}
+.kpi{border-left:4px solid var(--accent);padding:.2rem 0 .2rem 1rem}
+.kpi b{display:block;font:700 1.1rem var(--head)}
+.kpi span{color:var(--muted);font-size:.95rem}
+.flow{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.flow li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.2rem;position:relative}
+.flow li::before{content:counter(s);display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--ink);color:var(--paper);font:700 .9rem var(--head);margin-bottom:.7rem}
+.flow b{display:block;font:700 1.1rem var(--head);margin-bottom:.3rem}
+.flow span{font-size:.95rem;color:var(--muted)}
+.phases{list-style:none;margin:1.5rem 0 0;padding:0;border-left:2px solid var(--line);counter-reset:p}
+.phases li{counter-increment:p;position:relative;padding:0 0 1.6rem 1.8rem}
+.phases li::before{content:"";position:absolute;left:-.55rem;top:.45rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--accent);border:3px solid var(--paper)}
+.phases b{font:700 1.15rem var(--head)}
+.phases p{margin:.25rem 0 0;color:var(--muted)}
+.scroll{overflow-x:auto;margin-top:1.2rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.97rem}
+th,td{text-align:left;padding:.8rem 1rem;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-family:var(--head);font-weight:700;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td b{font-weight:600}
+code{font:500 .9em ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:.1em .35em;border-radius:4px}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}
+.week{border-top:4px solid var(--teal);padding-top:.8rem}
+.week b{font:700 1.1rem var(--head)}
+.week p{margin:.3rem 0;font-size:.95rem}
+.week em{font-style:normal;color:var(--teal);font-weight:600;font-size:.92rem}
+.quote{font:700 clamp(1.3rem,2.6vw,1.8rem)/1.25 var(--head);max-width:30ch;letter-spacing:-.01em}
+.refs{padding-left:1.1rem;font-size:.95rem}
+.refs li{margin-bottom:.5rem;word-break:break-word}
+footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 2rem}
+
+@media (max-width:860px){
+  .hero .grid,.two{grid-template-columns:1fr}
+  .flow,.weeks{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.flow,.weeks{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fill{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="brand">Pay Equity Analytics</span>
+    <nav aria-label="Sections">
+      <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#method">Method</a>
+      <a href="#sdg">SDG links</a><a href="#plan">Timeline</a><a href="#outcomes">Outcomes</a><a href="#references">References</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <h1>Where does the leadership pipeline leak?</h1>
+      <p class="sub">An AI-assisted gender equality and pay equity analytics dashboard that turns scattered HR spreadsheets into clear, verified answers.</p>
+      <span class="tag">SDG 5: Gender Equality</span>
+      <div class="by">
+        <span>By <b>Divya</b></span>
+        <span><a href="mailto:abc@xyz.com">abc@xyz.com</a></span>
+        <span>2026</span>
+      </div>
+    </div>
+    <aside class="pipe" aria-label="Example of the pattern the dashboard looks for">
+      <h2>Women’s share of the workforce</h2>
+      <div class="row">
+        <div class="lab"><span>Entry level</span><span>48%</span></div>
+        <div class="track"><div class="fill teal" style="--w:48%"></div></div>
+      </div>
+      <div class="row">
+        <div class="lab"><span>Senior management</span><span>21%</span></div>
+        <div class="track"><div class="fill" style="--w:21%"></div></div>
+      </div>
+      <small>Example scenario from the project brief. The dashboard will show the real figures for the dataset.</small>
+    </aside>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <h2>The problem</h2>
+    <p class="lead">Organisations record hiring, job levels, promotions, salaries and attrition every day. Spread across separate department sheets, that data is hard to use for answering whether men and women get equal pay and equal access to leadership.</p>
+    <div class="two">
+      <div>
+        <h3>What gets in the way</h3>
+        <ul class="plain">
+          <li>Records pile up across spreadsheets and are hard to organise by hand.</li>
+          <li>Duplicates, missing values and mixed labels (“F”, “Female”, “female ”) reduce accuracy.</li>
+          <li>Manual maths for the gender pay gap, women in leadership and promotion parity invites errors.</li>
+          <li>Static reports can’t be filtered or drilled into, so patterns are noticed late.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What teams need</h3>
+        <ul class="plain">
+          <li>A structured way to collect, clean and organise workforce diversity data.</li>
+          <li>One interactive dashboard showing key gender parity indicators at a glance.</li>
+          <li>AI-assisted summaries that help people decide, with every claim checked against the data.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box" style="margin-top:2rem">
+      <p class="quote" style="margin:0">Pick “Engineering” and “Senior level”, and instantly see the gender ratio, median pay gap and promotion rate.</p>
+    </div>
+
+    <h3 style="margin-top:2.5rem">Who it helps</h3>
+    <div class="scroll"><table>
+      <tr><th>User group</th><th>How they use it</th><th>Benefit</th></tr>
+      <tr><td><b>HR and DEI managers</b></td><td>Track representation, pay gap, promotions and attrition on one dashboard</td><td>Faster, more accurate equity audits</td></tr>
+      <tr><td><b>Department heads and leadership</b></td><td>Compare job levels, departments and locations with slicers</td><td>Evidence for fixing pipeline and pay gaps</td></tr>
+      <tr><td><b>Recruitment and talent teams</b></td><td>Spot hiring bottlenecks and female candidate conversion</td><td>More balanced hiring pipelines</td></tr>
+      <tr><td><b>Employees (indirect)</b></td><td>Benefit from fairer pay reviews and promotion policies</td><td>More equitable access to growth</td></tr>
+      <tr><td><b>Students and analysts</b></td><td>Reuse the workflow as a learning template</td><td>Hands-on Excel, Power BI and AI skills</td></tr>
+    </table></div>
+
+    <h3 style="margin-top:2.5rem">Why existing options fall short</h3>
+    <div class="scroll"><table>
+      <tr><th>Option</th><th>What it offers</th><th>Limit for a small team</th></tr>
+      <tr><td><b>Enterprise HR suites</b> (Workday, SAP SuccessFactors)</td><td>Built-in demographics, pay and turnover analytics</td><td>High licence cost and IT overhead</td></tr>
+      <tr><td><b>Manual annual diversity reports</b></td><td>Static spreadsheet or PDF summaries</td><td>Little interactive drill-down</td></tr>
+      <tr><td><b>Generic BI HR templates</b></td><td>Ready-made headcount and attrition dashboards</td><td>Need clean data; no dedicated pay-gap measures</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="solution">
+  <div class="wrap">
+    <h2>The solution</h2>
+    <p class="lead">Excel cleans the data, Power BI visualises it, and Copilot explains it in plain language. Every AI statement is checked against the dashboard before it goes in the report.</p>
+    <ol class="flow">
+      <li><b>Clean</b><span>Excel and Power Query remove duplicates and standardise labels.</span></li>
+      <li><b>Analyse</b><span>Formulas and pivot tables summarise by department, level and tenure.</span></li>
+      <li><b>Visualise</b><span>Power BI shows KPI cards, charts and slicers.</span></li>
+      <li><b>Explain and verify</b><span>Copilot or ChatGPT drafts summaries; each one is confirmed on the dashboard.</span></li>
+    </ol>
+
+    <h3 style="margin-top:2.5rem">Key indicators</h3>
+    <div class="kpis">
+      <div class="kpi"><b>Total headcount</b><span>Employees in the current filter</span></div>
+      <div class="kpi"><b>Female share (%)</b><span>Women as a share of the workforce</span></div>
+      <div class="kpi"><b>Women in leadership (%)</b><span>Women among senior and executive roles</span></div>
+      <div class="kpi"><b>Gender pay gap (%)</b><span>Median pay difference at the same job level</span></div>
+      <div class="kpi"><b>Promotion rate by gender</b><span>Who was promoted last year</span></div>
+      <div class="kpi"><b>Female attrition rate</b><span>Women who resigned</span></div>
+    </div>
+
+    <h3 style="margin-top:2.5rem">Tools and why they were chosen</h3>
+    <div class="scroll"><table>
+      <tr><th>Tool</th><th>Role</th><th>Why</th></tr>
+      <tr><td><b>Microsoft Excel</b></td><td>Cleaning, formulas, pivot tables</td><td>Widely available and strong for cleaning</td></tr>
+      <tr><td><b>Power BI</b></td><td>Interactive dashboard</td><td>Free desktop version with slicers and DAX measures</td></tr>
+      <tr><td><b>Copilot / ChatGPT</b></td><td>Plain-language summaries and ideas</td><td>Turns result tables into readable insight quickly</td></tr>
+      <tr><td><b>Python (optional)</b></td><td>Repeatable analysis with Pandas</td><td>Extra checks when Excel becomes limiting</td></tr>
+    </table></div>
+
+    <div class="two" style="margin-top:2.5rem">
+      <div>
+        <h3>A sample AI prompt</h3>
+        <div class="box"><p style="margin:0">“List any departments where the female median salary is more than 8% below the male median salary in the same job level, and suggest what to check.”</p></div>
+      </div>
+      <div>
+        <h3>Responsible use of data and AI</h3>
+        <ul class="plain">
+          <li>Only anonymised or synthetic data. No names, phone numbers, addresses or ID numbers.</li>
+          <li>AI explains and supports. It never makes hiring, pay or promotion decisions.</li>
+          <li>Every AI insight is verified, and the tool and prompt are logged.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <h2>How it gets built</h2>
+    <p class="lead">Six phases over four weeks, from raw records to a demo video.</p>
+    <ol class="phases">
+      <li><b>Data collection and understanding</b><p>Collect or generate an anonymised dataset of 1,000+ employees. Check data types, and look for missing, duplicate and inconsistent values.</p></li>
+      <li><b>Cleaning and preparation</b><p>In Excel and Power Query: remove duplicates, handle missing values, standardise gender, department and level labels, and add helper columns such as <code>Tenure_Band</code> and <code>Leadership_Flag</code>.</p></li>
+      <li><b>Analysis</b><p>Pivot tables and formulas, plus optional Pandas, to compare departments, locations, age groups and job levels.</p></li>
+      <li><b>Dashboard development</b><p>Import the cleaned data into Power BI, build a basic model, charts and KPI cards, and add slicers for department, level, location and tenure.</p></li>
+      <li><b>Insight generation</b><p>Use Copilot or ChatGPT to summarise patterns and suggest explanations, then verify each against the data and keep only the confirmed ones.</p></li>
+      <li><b>Documentation and final output</b><p>Write the report, document tools and prompts, publish on GitHub and record a short demo video.</p></li>
+    </ol>
+
+    <h3 style="margin-top:1rem">The dataset</h3>
+    <p>Synthetic or anonymised, with 1,000+ employees across several departments and job levels.</p>
+    <div class="scroll"><table>
+      <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+      <tr><td><code>Employee_ID</code></td><td>Text / number</td><td>Unique anonymised record number</td></tr>
+      <tr><td><code>Gender</code></td><td>Category</td><td>Female, Male or Non-Binary</td></tr>
+      <tr><td><code>Age_Group</code></td><td>Category</td><td>21–30, 31–40, 41–50, 51+</td></tr>
+      <tr><td><code>Department</code></td><td>Category</td><td>Engineering, Operations, Finance, HR, Sales &amp; Marketing, Support</td></tr>
+      <tr><td><code>Job_Level</code></td><td>Category</td><td>Entry, Mid, Senior, Executive</td></tr>
+      <tr><td><code>Location</code></td><td>Category</td><td>Office city or branch</td></tr>
+      <tr><td><code>Tenure_Years</code></td><td>Number</td><td>Completed years of service</td></tr>
+      <tr><td><code>Performance_Rating</code></td><td>Number</td><td>Annual appraisal score, 1 to 5</td></tr>
+      <tr><td><code>Promoted_Last_Year</code></td><td>Category</td><td>Yes or No</td></tr>
+      <tr><td><code>Annual_Salary_INR</code></td><td>Number</td><td>Annual gross pay in rupees</td></tr>
+      <tr><td><code>Attrition_Status</code></td><td>Category</td><td>Active or Resigned</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="sdg">
+  <div class="wrap">
+    <h2>Links to the Sustainable Development Goals</h2>
+    <div class="scroll"><table>
+      <tr><th>Goal and target</th><th>How the project contributes</th></tr>
+      <tr><td><b>SDG 5, target 5.1</b><br>End discrimination against women and girls</td><td>Highlights gender pay gaps and unequal promotion or attrition patterns</td></tr>
+      <tr><td><b>SDG 5, target 5.5</b><br>Equal opportunities for leadership</td><td>Job-level comparisons show where women’s representation drops</td></tr>
+      <tr><td><b>SDG 5, target 5.b</b><br>Enabling technology</td><td>Applies accessible digital and AI tools to equity practice</td></tr>
+      <tr><td><b>SDG 8, target 8.5</b><br>Equal pay for work of equal value</td><td>Compares median and average pay by gender within the same level and tenure band</td></tr>
+      <tr><td><b>SDG 10</b><br>Reduced inequalities</td><td>Compares departments, age groups and locations to find affected cohorts</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <h2>Timeline and risks</h2>
+    <div class="weeks">
+      <div class="week"><b>Week 1</b><p>Collect, understand and begin cleaning the data in Excel.</p><em>Cleaned dataset</em></div>
+      <div class="week"><b>Week 2</b><p>Preprocess and explore with Excel and Python.</p><em>Pivot tables and KPI list</em></div>
+      <div class="week"><b>Week 3</b><p>Build the dashboard in Power BI.</p><em>Interactive dashboard</em></div>
+      <div class="week"><b>Week 4</b><p>AI-assisted insights, documentation, GitHub upload and video.</p><em>Final report and demo video</em></div>
+    </div>
+    <div class="scroll"><table>
+      <tr><th>Challenge</th><th>Planned response</th></tr>
+      <tr><td><b>Finding a suitable dataset</b></td><td>Use an anonymised Kaggle dataset or generate a synthetic one</td></tr>
+      <tr><td><b>Messy or inconsistent data</b></td><td>Fix with Power Query steps and conditional formatting</td></tr>
+      <tr><td><b>Incorrect or over-confident AI summaries</b></td><td>Verify each statement against the dashboard and record the check</td></tr>
+      <tr><td><b>Privacy of employee data</b></td><td>Use only anonymised or synthetic data</td></tr>
+      <tr><td><b>Limited time</b></td><td>Follow the weekly plan and share drafts early</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="outcomes">
+  <div class="wrap">
+    <h2>Expected outcomes</h2>
+    <div class="two">
+      <div>
+        <ul class="plain">
+          <li>A clean, analysis-ready workforce diversity dataset.</li>
+          <li>An interactive Power BI dashboard with charts, KPI cards and slicers.</li>
+          <li>Verified, AI-assisted summaries and insights.</li>
+          <li>A project report, a GitHub repository and a demonstration video.</li>
+        </ul>
+      </div>
+      <div>
+        <p>Quarterly diversity reporting that once took hours of manual counting can be refreshed in minutes by updating the data and clicking Refresh. Leaders see representation and pay gaps sooner, and can plan for equal pay and women’s leadership.</p>
+        <p>The project shows that a team with only Excel, Power BI and AI tools can turn raw employee records into verified equity insights, with privacy and responsible AI use built in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="references">
+  <div class="wrap">
+    <h2>References</h2>
+    <ol class="refs">
+      <li>United Nations DESA. Goal 5: Achieve gender equality and empower all women and girls. <a href="https://sdgs.un.org/goals/goal5">sdgs.un.org/goals/goal5</a></li>
+      <li>World Economic Forum. Global Gender Gap Report. <a href="https://www.weforum.org/publications/global-gender-gap-report/">weforum.org</a></li>
+      <li>UN Women. Progress on the Sustainable Development Goals: The Gender Snapshot. <a href="https://www.unwomen.org/en/digital-library/publications">unwomen.org</a></li>
+      <li>International Labour Organization. Equal Pay International Coalition (EPIC). <a href="https://www.ilo.org/">ilo.org</a></li>
+      <li>Microsoft. Build interactive HR and Diversity dashboards with Power BI. <a href="https://learn.microsoft.com/en-us/power-bi/">learn.microsoft.com</a></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>AI-Assisted Gender Equality &amp; Pay Equity Analytics Dashboard · 2026</span>
+    <span>Divya · <a href="mailto:abc@xyz.com">abc@xyz.com</a></span>
+  </div>
+</footer>
+</body>
+</html>
